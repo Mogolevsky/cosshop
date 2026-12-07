@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CosplayCraft — Текстиль и крафт для косплея</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <a href="#" onclick="showPage('home')" class="logo">✂️ Cosplay<span>Craft</span></a>
+            <nav>
+                <button onclick="showPage('home')" class="nav-btn active-nav" id="nav-home">Главная</button>
+                <button onclick="showPage('catalog')" class="nav-btn" id="nav-catalog">Каталог</button>
+                <button onclick="showPage('education')" class="nav-btn" id="nav-education">Выкройки и 3D</button>
+                <button onclick="showPage('events')" class="nav-btn" id="nav-events">Афиша</button>
+            </nav>
+            <div class="header-actions">
+                <button onclick="toggleCart()" class="cart-btn">
+                    🛒 Корзина <span id="cart-count" class="badge">0</span>
+                </button>
+                <div id="guest-controls" class="flex-gap">
+                    <button onclick="toggleAuthModal()" class="btn btn-outline">Войти</button>
+                    <button onclick="showPage('register')" class="btn btn-primary">Регистрация</button>
+                </div>
+                <div id="user-controls" class="flex-gap hidden">
+                    <span id="user-greeting" class="user-name"></span>
+                    <button onclick="logout()" class="btn btn-secondary btn-sm">Выйти</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="page-home" class="page-section active">
+            <div class="hero">
+                <span class="tag">Проект Текстильной Академии</span>
+                <h1>Создавай образы с инженерной точностью</h1>
+                <p>Профессиональные ткани, фурнитура, готовые костюмы, а также цифровые лекала (САПР) и STL-модели для 3D-печати от студентов и мастеров.</p>
+                <div class="flex-gap">
+                    <button onclick="showPage('catalog')" class="btn btn-primary">Перейти в каталог</button>
+                    <button onclick="showPage('education')" class="btn btn-secondary">Скачать выкройки</button>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <h3>🧵 Текстильная экспертиза</h3>
+                    <p>Подробные характеристики тканей: плотность, драпируемость, состав и рекомендации по ВТО.</p>
+                </div>
+                <div class="card">
+                    <h3>📐 Цифровые лекала и 3D</h3>
+                    <p>Выкройки в форматах PDF и DXF для плоттеров, а также оптимизированные 3D-модели крафта.</p>
+                </div>
+                <div class="card">
+                    <h3>🎭 Комьюнити и фестивали</h3>
+                    <p>Актуальная афиша конвентов, конкурсов косплея и мастер-классов по пошиву.</p>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2>Популярные товары</h2>
+                <button onclick="showPage('catalog')" class="btn btn-outline">Весь каталог →</button>
+            </div>
+            <div id="home-products" class="grid-4"></div>
+        </section>
+
+        <section id="page-catalog" class="page-section">
+            <h1>Каталог товаров</h1>
+            <p class="subtitle">Готовые костюмы, парики, крафт-материалы и специализированный текстиль</p>
+            <div class="tabs">
+                <button onclick="filterCatalog('all', this)" class="tab-btn active">Все товары</button>
+                <button onclick="filterCatalog('costumes', this)" class="tab-btn">Одежда и костюмы</button>
+                <button onclick="filterCatalog('accessories', this)" class="tab-btn">Аксессуары и парики</button>
+                <button onclick="filterCatalog('materials', this)" class="tab-btn">Ткани и EVA-foam</button>
+            </div>
+            <div id="catalog-products" class="grid-4"></div>
+        </section>
+
+        <section id="page-product" class="page-section">
+            <button onclick="showPage('catalog')" class="btn btn-outline mb-20">← Назад в каталог</button>
+            <div id="product-detail-box"></div>
+        </section>
+        <section id="page-education" class="page-section">
+            <h1>База знаний: Выкройки, 3D и Гайды</h1>
+            <p class="subtitle">Материалы подготовлены кафедрой конструирования швейных изделий и цифрового моделирования.</p>
+            <div class="tabs">
+                <button onclick="switchEduTab('patterns', this)" class="tab-btn active">📐 Выкройки (PDF/DXF)</button>
+                <button onclick="switchEduTab('models', this)" class="tab-btn">🧊 3D-модели (STL)</button>
+                <button onclick="switchEduTab('articles', this)" class="tab-btn">📚 Статьи о текстиле</button>
+            </div>
+
+            <div id="edu-patterns" class="grid-3">
+                <div class="card">
+                    <div>
+                        <span class="tag">PDF + DXF • Средняя сложность</span>
+                        <h3>Базовая основа корсета с утяжкой</h3>
+                        <p class="mb-20">Параметрическая выкройка на размеры 42–50 со схемой расположения косточек.</p>
+                    </div>
+                    <button onclick="notify('Файл Corset_Base_42-50.zip скачивается!')" class="btn btn-primary full-width">Скачать лекала (4.2 МБ)</button>
+                </div>
+                <div class="card">
+                    <div>
+                        <span class="tag">PDF (A4) • Низкая сложность</span>
+                        <h3>Плащ-накидка с капюшоном</h3>
+                        <p class="mb-20">Крой полусолнце. Рекомендуемые ткани: габардин, костюмная шерсть, бархат.</p>
+                    </div>
+                    <button onclick="notify('Файл Cloak_Fantasy.pdf скачивается!')" class="btn btn-primary full-width">Скачать лекала (2.8 МБ)</button>
+                </div>
+                <div class="card">
+                    <div>
+                        <span class="tag">CLO3D / DXF • Высокая сложность</span>
+                        <h3>Киберпанк-куртка со стойкой</h3>
+                        <p class="mb-20">Многодетальный крой со светодиодными кантами и файлом для 3D-примерки.</p>
+                    </div>
+                    <button onclick="notify('Файл CyberJacket_CLO3D.zprj скачивается!')" class="btn btn-primary full-width">Скачать проект (18.5 МБ)</button>
+                </div>
+            </div>
+
+            <div id="edu-models" class="grid-3 hidden">
+                <div class="card">
+                    <div>
+                        <span class="tag">STL / OBJ • FDM-печать</span>
+                        <h3>Наплечник рыцаря (сегментированный)</h3>
+                        <p class="mb-20">Модель разбита под стол принтера 220x220 мм с пазами для ремней.</p>
+                    </div>
+                    <button onclick="notify('Архив Pauldron_STL.zip скачивается!')" class="btn btn-primary full-width">Скачать 3D-модель (34 МБ)</button>
+                </div>
+                <div class="card">
+                    <div>
+                        <span class="tag">STL • Фотополимер</span>
+                        <h3>Набор декоративных пряжек</h3>
+                        <p class="mb-20">Фурнитура с ушками для пришивания к плотным тканям и коже.</p>
+                    </div>
+                    <button onclick="notify('Архив Buckles_Set.stl скачивается!')" class="btn btn-primary full-width">Скачать 3D-модель (12 МБ)</button>
+                </div>
+            </div>
+
+            <div id="edu-articles" class="grid-3 hidden">
+                <div class="card">
+                    <div>
+                        <span class="tag">Материаловедение</span>
+                        <h3>Выбор дублерина для сценического костюма</h3>
+                        <p class="mb-20">Температурные режимы клеевых материалов при ВТО синтетики.</p>
+                    </div>
+                    <button onclick="notify('Статья открыта')" class="btn btn-secondary">Читать статью →</button>
+                </div>
+                <div class="card">
+                    <div>
+                        <span class="tag">Технология крафта</span>
+                        <h3>Работа с EVA-foam: термоформовка</h3>
+                        <p class="mb-20">Сравнение плотностей 55 и 70 Шор, склейка и грунтовка.</p>
+                    </div>
+                    <button onclick="notify('Статья открыта')" class="btn btn-secondary">Читать статью →</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="page-events" class="page-section">
+            <h1>Афиша косплей-мероприятий</h1>
+            <p class="subtitle">Фестивали, гик-маркеты и дефиле-конкурсы</p>
+
+            <div class="event-card">
+                <div class="flex-gap">
+                    <div class="event-date"><strong>12</strong><span>ДЕК</span></div>
+                    <div>
+                        <span class="tag">Москва • Открыт прием заявок</span>
+                        <h3>Winter Textile & Cosplay Fest 2026</h3>
+                        <p class="muted-sm">Конкурс костюма с номинацией «Лучшее швейное мастерство» от Текстильной академии.</p>
+                    </div>
+                </div>
+                <button onclick="notify('Заявка на участие отправлена!')" class="btn btn-primary">Подать заявку</button>
+            </div>
+
+            <div class="event-card">
+                <div class="flex-gap">
+                    <div class="event-date"><strong>24</strong><span>ЯНВ</span></div>
+                    <div>
+                        <span class="tag">Санкт-Петербург • Мастер-класс</span>
+                        <h3>Интенсив: Светодиоды и умный текстиль</h3>
+                        <p class="muted-sm">Практикум по интеграции адресных светодиодных лент в элементы костюма.</p>
+                    </div>
+                </div>
+                <button onclick="notify('Вы записаны на мастер-класс!')" class="btn btn-secondary">Записаться</button>
+            </div>
+        </section>
+
+        <section id="page-register" class="page-section">
+            <div class="form-box">
+                <h2>Регистрация на сайте</h2>
+                <p class="muted-sm mb-20">Создайте профиль для скачивания лекал и оформления заказов.</p>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>Никнейм или Имя *</label>
+                        <input type="text" id="reg-name" required placeholder="Например: TailorMaster">
+                    </div>
+                    <div class="form-group">
+                        <label>Электронная почта *</label>
+                        <input type="email" required placeholder="student@textile-academy.ru">
+                    </div>
+                    <div class="form-group">
+                        <label>Ваша специализация</label>
+                        <select>
+                            <option>Косплеер (шью для себя)</option>
+                            <option>Портной / Швея на заказ</option>
+                            <option>Крафтер / 3D-моделлер</option>
+                            <option>Покупатель</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Пароль *</label>
+                        <input type="password" required minlength="6" placeholder="Минимум 6 символов">
+                    </div>
+                    <button type="submit" class="btn btn-primary full-width">Создать аккаунт</button>
+                </form>
+                <p class="form-footer-text">
+                    Уже есть аккаунт? <a href="#" onclick="toggleAuthModal()">Войти</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <strong>CosplayCraft</strong> — Прототип студента компьютерных наук Текстильной Академии, 2026.
+        </div>
+    </footer>
+
+    <div id="auth-modal" class="modal-overlay">
+        <div class="form-box modal-card">
+            <button onclick="toggleAuthModal()" class="close-btn">✕</button>
+            <h2 class="mb-20">Вход в аккаунт</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Логин или Email</label>
+                    <input type="text" id="login-user" value="CosplayStudent" required>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" value="123456" required>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="cart-modal" class="modal-overlay cart-overlay">
+        <div class="cart-panel">
+            <div>
+                <div class="cart-header">
+                    <h3>🛒 Ваша корзина</h3>
+                    <button onclick="toggleCart()" class="close-btn">✕</button>
+                </div>
+                <div id="cart-list" class="cart-items-scroll"></div>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total-row">
+                    <span>Итого:</span>
+                    <span id="cart-total">0 ₽</span>
+                </div>
+                <button onclick="checkout()" class="btn btn-primary full-width">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
